@@ -1,39 +1,42 @@
 # MyPet
-MyPet is a university project developed at the University of Insubria as part of a mobile development course, utilizing Kotlin.
 
-This app allows users to monitor medical visits, keep track of vaccinations and medications, and even includes a built-in pedometer.
+A Flutter app to manage your pet's life — track health, vaccines, vet visits, notes, and daily activity.
 
 ## Features
-Pet Registration: Easily register your pets by providing details such as name, breed, and age.
 
-Medical Records: Keep track of your pet's medical history, including past visits, vaccinations, and medications.
+- **Pet Profile**: Register your pet with photo, breed, weight, chip number, and more
+- **Vaccinations**: Track vaccines with recall dates
+- **Vet Visits**: Record veterinary appointments
+- **Notes & Medicines**: Keep notes about your pet's health
+- **Activity Tracker**: Built-in step counter with calorie calculation
+- **Emergency Contacts**: Quick access to emergency numbers
 
-Pedometer: Monitor your pet's activity levels with the integrated pedometer feature.
+## Tech Stack
 
+- **Flutter** with Material 3
+- **Hive** for local storage
+- **Provider** for state management
 
-## Usage
-1. Open MyPet on your Android device.
+## Getting Started
 
-2. Register your pet by providing the necessary information.
+```bash
+flutter pub get
+flutter run
+```
 
-3. Explore the medical records section to monitor visits, vaccinations, and medications.
+## Project Structure
 
-4. Use the built-in pedometer to track your pet's daily activity.
-
-<figure>
-  <img src= "./readme_screen/screen_1.jpg" width="25%" height="25%">
-</figure>
-
--------------------------------------------------------------------------------------
-
-### Home:
-<figure>
-  <img src= "./readme_screen/screen_2.jpg" width="25%" height="25%">
-</figure>
-
--------------------------------------------------------------------------------------
-
-### Settings:
-<figure>
-  <img src= "./readme_screen/screen_3.jpg" width="25%" height="25%">
-</figure>
+```
+lib/
+├── main.dart
+├── models/          # Hive data models (Pet, Vaccine, Visit, Note)
+├── providers/       # ChangeNotifier providers
+└── screens/         # UI screens organized by feature
+    ├── home/
+    ├── pet/
+    ├── medical/
+    ├── notes/
+    ├── steps/
+    ├── emergency/
+    └── settings/
+```
