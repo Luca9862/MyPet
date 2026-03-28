@@ -41,6 +41,12 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>MyPet needs camera access to take photos of your pet.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>MyPet needs photo library access to choose a photo of your pet.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>MyPet uses motion sensors to count steps during walks.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
