@@ -13,44 +13,31 @@ import com.google.firebase.database.ValueEventListener
 import data.FirebaseDBHelper
 import it.pdm.app.MainActivity
 import it.pdm.app.R
-import kotlinx.android.synthetic.main.activity_edit_pet.*
-import kotlinx.android.synthetic.main.activity_edit_pet.et_birthday
-import kotlinx.android.synthetic.main.activity_edit_pet.et_breed
-import kotlinx.android.synthetic.main.activity_edit_pet.et_chipNumber
-import kotlinx.android.synthetic.main.activity_edit_pet.et_edit1
-import kotlinx.android.synthetic.main.activity_edit_pet.et_edit2
-import kotlinx.android.synthetic.main.activity_edit_pet.et_edit3
-import kotlinx.android.synthetic.main.activity_edit_pet.et_edit4
-import kotlinx.android.synthetic.main.activity_edit_pet.et_edit5
-import kotlinx.android.synthetic.main.activity_edit_pet.et_edit6
-import kotlinx.android.synthetic.main.activity_edit_pet.et_edit7
-import kotlinx.android.synthetic.main.activity_edit_pet.et_gender
-import kotlinx.android.synthetic.main.activity_edit_pet.et_height
-import kotlinx.android.synthetic.main.activity_edit_pet.et_name
-import kotlinx.android.synthetic.main.activity_edit_pet.et_weight
+import it.pdm.app.databinding.ActivityEditPetBinding
 import pets.MyPet
 import java.text.SimpleDateFormat
 import java.util.*
 
 class EditPetActivity : AppCompatActivity() {
 
-    lateinit var name: String
+    private lateinit var binding: ActivityEditPetBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_edit_pet)
+        binding = ActivityEditPetBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        //prendo la stringa e la metto nella lista per visualizzarla nel dropDown
         val gender = resources.getStringArray(R.array.gender)
         val arrayAdapter = ArrayAdapter(this, R.layout.list_item, gender)
-        et_gender.setAdapter(arrayAdapter)
+        binding.etGender.setAdapter(arrayAdapter)
 
         initView()
 
-        et_birthday.setOnClickListener {
-            openCalendar(et_birthday)
+        binding.etBirthday.setOnClickListener {
+            openCalendar(binding.etBirthday)
         }
 
-        button2.setOnClickListener {
+        binding.button2.setOnClickListener {
             editPet()
         }
     }
@@ -68,23 +55,24 @@ class EditPetActivity : AppCompatActivity() {
                 val gender = dataSnapshot.child("gender").getValue(String::class.java)
                 val breed = dataSnapshot.child("breed").getValue(String::class.java)
 
-                et_edit1.hint = name
-                et_name.hint = name
-                et_edit2.hint = birthday
-                et_birthday.hint = birthday
-                et_edit3.hint = weight + "kg"
-                et_weight.hint = weight
-                et_edit4.hint = height +"cm"
-                et_height.hint = height
-                et_edit5.hint = chipNumber
-                et_chipNumber.hint = chipNumber
-                et_edit6.hint = gender
-                et_gender.hint = gender
-                et_edit7.hint = breed
-                et_breed.hint = breed
+                binding.etEdit1.hint = name
+                binding.etName.hint = name
+                binding.etEdit2.hint = birthday
+                binding.etBirthday.hint = birthday
+                binding.etEdit3.hint = "${weight}kg"
+                binding.etWeight.hint = weight
+                binding.etEdit4.hint = "${height}cm"
+                binding.etHeight.hint = height
+                binding.etEdit5.hint = chipNumber
+                binding.etChipNumber.hint = chipNumber
+                binding.etEdit6.hint = gender
+                binding.etGender.hint = gender
+                binding.etEdit7.hint = breed
+                binding.etBreed.hint = breed
             }
 
             override fun onCancelled(databaseError: DatabaseError) {
+                // Handle error
             }
         })
     }
@@ -96,60 +84,63 @@ class EditPetActivity : AppCompatActivity() {
 
                 val intent = Intent(this@EditPetActivity, MainActivity::class.java)
 
-                val name: String = if(et_name.text?.isEmpty() == true){
-                    et_name.hint.toString()
-                }else{
-                    et_name.text.toString()
+                val name: String = if (binding.etName.text?.isEmpty() == true) {
+                    binding.etName.hint.toString()
+                } else {
+                    binding.etName.text.toString()
                 }
 
-                val birthday: String = if(et_birthday.text?.isEmpty() == true){
-                    et_birthday.hint.toString()
-                }else{
-                    et_birthday.text.toString()
+                val birthday: String = if (binding.etBirthday.text?.isEmpty() == true) {
+                    binding.etBirthday.hint.toString()
+                } else {
+                    binding.etBirthday.text.toString()
                 }
 
-                val weight: String = if(et_weight.text?.isEmpty() == true){
-                    et_weight.hint.toString()
-                }else{
-                    et_weight.text.toString()
+                val weight: String = if (binding.etWeight.text?.isEmpty() == true) {
+                    binding.etWeight.hint.toString()
+                } else {
+                    binding.etWeight.text.toString()
                 }
 
-                val height = if(et_height.text?.isEmpty() == true){
-                    et_height.hint.toString()
-                }else{
-                    et_height.text.toString()
+                val height: String = if (binding.etHeight.text?.isEmpty() == true) {
+                    binding.etHeight.hint.toString()
+                } else {
+                    binding.etHeight.text.toString()
                 }
 
-                val chipNumber = if(et_chipNumber.text?.isEmpty() == true){
-                    et_chipNumber.hint.toString()
-                }else{
-                    et_chipNumber.text.toString()
+                val chipNumber: String = if (binding.etChipNumber.text?.isEmpty() == true) {
+                    binding.etChipNumber.hint.toString()
+                } else {
+                    binding.etChipNumber.text.toString()
                 }
 
-                val gender = if(et_gender.text?.isEmpty() == true){
-                    et_gender.hint.toString()
-                }else{
-                    et_gender.text.toString()
+                val gender: String = if (binding.etGender.text?.isEmpty() == true) {
+                    binding.etGender.hint.toString()
+                } else {
+                    binding.etGender.text.toString()
                 }
 
-                val breed = if(et_breed.text?.isEmpty() == true){
-                    et_breed.hint.toString()
-                }else{
-                    et_breed.text.toString()
+                val breed: String = if (binding.etBreed.text?.isEmpty() == true) {
+                    binding.etBreed.hint.toString()
+                } else {
+                    binding.etBreed.text.toString()
                 }
 
                 val pet = MyPet(name, birthday, weight, height, chipNumber, gender, breed)
-                petReference.setValue(pet).addOnSuccessListener {
-                    finish()
-                    startActivity(intent)
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                }
-                    .addOnFailureListener {
-                        Toast.makeText(applicationContext, "Something went wrong: try again", Toast.LENGTH_LONG).show()
+                petReference.setValue(pet)
+                    .addOnSuccessListener {
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                        finish()
                     }
-
-
+                    .addOnFailureListener {
+                        Toast.makeText(
+                            applicationContext,
+                            "Something went wrong: try again",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
             }
 
             override fun onCancelled(databaseError: DatabaseError) {
@@ -157,7 +148,6 @@ class EditPetActivity : AppCompatActivity() {
             }
         })
     }
-
 
     private fun openCalendar(et: EditText) {
         val builder = MaterialDatePicker.Builder.datePicker()

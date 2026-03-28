@@ -9,37 +9,46 @@ import androidx.fragment.app.FragmentTransaction
 import androidx.navigation.fragment.findNavController
 import petFragment.PetInformationFragment
 import it.pdm.app.R
-import kotlinx.android.synthetic.main.fragment_med.*
+import it.pdm.app.databinding.FragmentMedBinding
 
 class MedFragment : Fragment() {
+
+    private var _binding: FragmentMedBinding? = null
+    private val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        return inflater.inflate(R.layout.fragment_med, container, false)
+    ): View {
+        _binding = FragmentMedBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        card_vaccinations.setOnClickListener {
+        binding.cardVaccinations.setOnClickListener {
             findNavController().navigate(R.id.action_petFragment_to_vaccinationFragment)
         }
 
-        card_medicines.setOnClickListener {
+        binding.cardMedicines.setOnClickListener {
             findNavController().navigate(R.id.action_petFragment_to_notesFragment)
         }
 
-        card_visits.setOnClickListener {
+        binding.cardVisits.setOnClickListener {
             findNavController().navigate(R.id.action_petFragment_to_visitsFragment)
         }
 
-        card_back.setOnClickListener {
+        binding.cardBack.setOnClickListener {
             val fragment = PetInformationFragment()
             val transaction: FragmentTransaction? = fragmentManager?.beginTransaction()
             transaction?.replace(R.id.rl_pet_fragment, fragment)
             transaction?.commit()
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

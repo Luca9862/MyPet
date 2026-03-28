@@ -10,52 +10,56 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import it.pdm.app.R
-import kotlinx.android.synthetic.main.fragment_emergency.*
+import it.pdm.app.databinding.FragmentEmergencyBinding
 
 class EmergencyFragment : Fragment() {
+
+    private var _binding: FragmentEmergencyBinding? = null
+    private val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_emergency, container, false)
+    ): View {
+        _binding = FragmentEmergencyBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        card112.setOnClickListener{
+        binding.card112.setOnClickListener {
             val builder = AlertDialog.Builder(context)
             builder.setTitle("Are you sure?")
-            builder.setPositiveButton("Yes"){
-                _,_-> callNumber("112")
-            }
-            builder.setNegativeButton("Cancel"){_,_->}
-            val dialog = builder.create()
-            dialog.show()
+            builder.setPositiveButton("Yes") { _, _ -> callNumber("112") }
+            builder.setNegativeButton("Cancel") { _, _ -> }
+            builder.create().show()
         }
 
-        enpaCard.setOnClickListener{
+        binding.enpaCard.setOnClickListener {
             callNumber("02.97064220")
         }
 
-        websiteCard.setOnClickListener{
+        binding.websiteCard.setOnClickListener {
             val url = "https://www.salute.gov.it/portale/caniGatti/homeCaniGatti.jsp"
-            val i = Intent(Intent.ACTION_VIEW)
-            i.data = Uri.parse(url)
-            startActivity(i)
+            val intent = Intent(Intent.ACTION_VIEW)
+            intent.data = Uri.parse(url)
+            startActivity(intent)
         }
 
-        backArrowCard.setOnClickListener{
+        binding.backArrowCard.setOnClickListener {
             findNavController().navigate(R.id.action_emergencyNumbersFragment_to_homeFragment)
         }
     }
 
-    //metodo che apre la app del telefono con un numero già digitato
-    private fun callNumber(phoneNumber: String){
+    private fun callNumber(phoneNumber: String) {
         val intent = Intent(Intent.ACTION_DIAL)
         intent.data = Uri.parse("tel:$phoneNumber")
         startActivity(intent)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

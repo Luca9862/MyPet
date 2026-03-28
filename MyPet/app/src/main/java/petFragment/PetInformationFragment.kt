@@ -10,40 +10,49 @@ import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
 import androidx.navigation.fragment.findNavController
 import it.pdm.app.R
-import kotlinx.android.synthetic.main.fragment_pet_information.*
+import it.pdm.app.databinding.FragmentPetInformationBinding
 import medpet.MedFragment
 
 class PetInformationFragment : Fragment() {
 
+    private var _binding: FragmentPetInformationBinding? = null
+    private val binding get() = _binding!!
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        return inflater.inflate(R.layout.fragment_pet_information, container, false)
+    ): View {
+        _binding = FragmentPetInformationBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        card_information.setOnClickListener {
+        binding.cardInformation.setOnClickListener {
             findNavController().navigate(R.id.action_petFragment_to_petIdentityCardFragment)
         }
 
-        card_medical.setOnClickListener {
+        binding.cardMedical.setOnClickListener {
             val fragment = MedFragment()
             val transaction: FragmentTransaction? = fragmentManager?.beginTransaction()
             transaction?.replace(R.id.rl_pet_fragment, fragment)
             transaction?.commit()
         }
 
-        card_run.setOnClickListener {
+        binding.cardRun.setOnClickListener {
             findNavController().navigate(R.id.action_petFragment_to_blankFragment)
         }
 
-        editPetCard.setOnClickListener {
+        binding.editPetCard.setOnClickListener {
             val intent = Intent(activity, EditPetActivity::class.java)
             FragmentManager.POP_BACK_STACK_INCLUSIVE
             startActivity(intent)
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }
