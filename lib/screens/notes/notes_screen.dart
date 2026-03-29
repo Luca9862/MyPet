@@ -105,6 +105,9 @@ class NotesScreen extends StatelessWidget {
                 body: bodyController.text.trim(),
               );
               Navigator.pop(ctx);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Note added')),
+              );
             },
             child: const Text('Add'),
           ),
@@ -125,6 +128,9 @@ class NotesScreen extends StatelessWidget {
             onPressed: () {
               provider.deleteNote(note);
               Navigator.pop(ctx);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Note deleted')),
+              );
             },
             child: const Text('Delete'),
           ),

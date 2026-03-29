@@ -31,7 +31,12 @@ class SettingsScreen extends StatelessWidget {
               context,
               'Reset Steps',
               'This will reset your step counter to zero.',
-              () => context.read<StepProvider>().resetSteps(),
+              () {
+                context.read<StepProvider>().resetSteps();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Step counter reset')),
+                );
+              },
             ),
           ),
           ListTile(
@@ -62,6 +67,9 @@ class SettingsScreen extends StatelessWidget {
                   }
                   stepProv.resetSteps();
                 }();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('All data deleted')),
+                );
               },
             ),
           ),

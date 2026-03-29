@@ -77,7 +77,12 @@ class _RegisterPetScreenState extends State<RegisterPetScreen> {
     );
 
     await context.read<PetProvider>().savePet(pet);
-    if (mounted) Navigator.pop(context);
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_isEditing ? 'Pet updated' : 'Pet saved')),
+      );
+      Navigator.pop(context);
+    }
   }
 
   @override
