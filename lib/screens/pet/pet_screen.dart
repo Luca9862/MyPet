@@ -18,7 +18,7 @@ class PetScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Pet'),
+        title: const Text('MyPet'),
         centerTitle: true,
       ),
       body: pet == null ? _buildNoPet(context, theme) : _buildPetProfile(context, pet, theme),
