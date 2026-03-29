@@ -130,6 +130,9 @@ class VaccinesScreen extends StatelessWidget {
                 recallDate: recallController.text.trim(),
               );
               Navigator.pop(ctx);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Vaccine added')),
+              );
             },
             child: const Text('Add'),
           ),
@@ -150,6 +153,9 @@ class VaccinesScreen extends StatelessWidget {
             onPressed: () {
               provider.deleteVaccine(vaccine);
               Navigator.pop(ctx);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Vaccine deleted')),
+              );
             },
             child: const Text('Delete'),
           ),

@@ -105,6 +105,9 @@ class VisitsScreen extends StatelessWidget {
                 date: dateController.text.trim(),
               );
               Navigator.pop(ctx);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Visit added')),
+              );
             },
             child: const Text('Add'),
           ),
@@ -125,6 +128,9 @@ class VisitsScreen extends StatelessWidget {
             onPressed: () {
               provider.deleteVisit(visit);
               Navigator.pop(ctx);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Visit deleted')),
+              );
             },
             child: const Text('Delete'),
           ),
