@@ -47,9 +47,18 @@ class NotesScreen extends StatelessWidget {
                           ),
                       ],
                     ),
-                    trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () => _confirmDelete(context, provider, note),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.edit_outlined),
+                          onPressed: () => _showAddDialog(context, provider, existing: note),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.delete_outline),
+                          onPressed: () => _confirmDelete(context, provider, note),
+                        ),
+                      ],
                     ),
                     isThreeLine: note.body.isNotEmpty,
                   ),
@@ -63,14 +72,15 @@ class NotesScreen extends StatelessWidget {
     );
   }
 
-  void _showAddDialog(BuildContext context, NoteProvider provider) {
-    final titleController = TextEditingController();
-    final bodyController = TextEditingController();
+  void _showAddDialog(BuildContext context, NoteProvider provider, {dynamic existing}) {
+    final isEditing = existing != null;
+    final titleController = TextEditingController(text: isEditing ? existing.title : '');
+    final bodyController = TextEditingController(text: isEditing ? existing.body : '');
 
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Add Note'),
+        title: Text(isEditing ? 'Edit Note' : 'Add Note'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -99,17 +109,23 @@ class NotesScreen extends StatelessWidget {
           FilledButton(
             onPressed: () {
               if (titleController.text.trim().isEmpty) return;
-              provider.addNote(
-                title: titleController.text.trim(),
-                date: DateFormat('dd/MM/yyyy').format(DateTime.now()),
-                body: bodyController.text.trim(),
-              );
+              if (isEditing) {
+                existing.title = titleController.text.trim();
+                existing.body = bodyController.text.trim();
+                provider.updateNote(existing);
+              } else {
+                provider.addNote(
+                  title: titleController.text.trim(),
+                  date: DateFormat('dd/MM/yyyy').format(DateTime.now()),
+                  body: bodyController.text.trim(),
+                );
+              }
               Navigator.pop(ctx);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Note added')),
+                SnackBar(content: Text(isEditing ? 'Note updated' : 'Note added')),
               );
             },
-            child: const Text('Add'),
+            child: Text(isEditing ? 'Save' : 'Add'),
           ),
         ],
       ),

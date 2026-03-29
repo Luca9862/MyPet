@@ -28,6 +28,11 @@ class NoteProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> updateNote(Note note) async {
+    await note.save();
+    notifyListeners();
+  }
+
   Future<void> deleteNote(Note note) async {
     await note.delete();
     notifyListeners();

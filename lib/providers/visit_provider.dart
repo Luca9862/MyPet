@@ -26,6 +26,11 @@ class VisitProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> updateVisit(Visit visit) async {
+    await visit.save();
+    notifyListeners();
+  }
+
   Future<void> deleteVisit(Visit visit) async {
     await visit.delete();
     notifyListeners();

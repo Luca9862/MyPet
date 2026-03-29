@@ -36,9 +36,18 @@ class VisitsScreen extends StatelessWidget {
                     leading: const CircleAvatar(child: Icon(Icons.local_hospital)),
                     title: Text(visit.description, style: const TextStyle(fontWeight: FontWeight.w600)),
                     subtitle: Text(visit.date),
-                    trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () => _confirmDelete(context, provider, visit),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.edit_outlined),
+                          onPressed: () => _showAddDialog(context, provider, existing: visit),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.delete_outline),
+                          onPressed: () => _confirmDelete(context, provider, visit),
+                        ),
+                      ],
                     ),
                   ),
                 );
@@ -51,14 +60,15 @@ class VisitsScreen extends StatelessWidget {
     );
   }
 
-  void _showAddDialog(BuildContext context, VisitProvider provider) {
-    final descController = TextEditingController();
-    final dateController = TextEditingController();
+  void _showAddDialog(BuildContext context, VisitProvider provider, {dynamic existing}) {
+    final isEditing = existing != null;
+    final descController = TextEditingController(text: isEditing ? existing.description : '');
+    final dateController = TextEditingController(text: isEditing ? existing.date : '');
 
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Add Visit'),
+        title: Text(isEditing ? 'Edit Visit' : 'Add Visit'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -100,16 +110,22 @@ class VisitsScreen extends StatelessWidget {
           FilledButton(
             onPressed: () {
               if (descController.text.trim().isEmpty || dateController.text.trim().isEmpty) return;
-              provider.addVisit(
-                description: descController.text.trim(),
-                date: dateController.text.trim(),
-              );
+              if (isEditing) {
+                existing.description = descController.text.trim();
+                existing.date = dateController.text.trim();
+                provider.updateVisit(existing);
+              } else {
+                provider.addVisit(
+                  description: descController.text.trim(),
+                  date: dateController.text.trim(),
+                );
+              }
               Navigator.pop(ctx);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Visit added')),
+                SnackBar(content: Text(isEditing ? 'Visit updated' : 'Visit added')),
               );
             },
-            child: const Text('Add'),
+            child: Text(isEditing ? 'Save' : 'Add'),
           ),
         ],
       ),
