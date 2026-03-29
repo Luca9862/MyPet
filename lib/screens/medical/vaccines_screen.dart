@@ -43,9 +43,18 @@ class VaccinesScreen extends StatelessWidget {
                           Text('Recall: ${vaccine.recallDate}'),
                       ],
                     ),
-                    trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () => _confirmDelete(context, provider, vaccine),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.edit_outlined),
+                          onPressed: () => _showAddDialog(context, provider, existing: vaccine),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.delete_outline),
+                          onPressed: () => _confirmDelete(context, provider, vaccine),
+                        ),
+                      ],
                     ),
                     isThreeLine: vaccine.recallDate.isNotEmpty,
                   ),
@@ -59,10 +68,11 @@ class VaccinesScreen extends StatelessWidget {
     );
   }
 
-  void _showAddDialog(BuildContext context, VaccineProvider provider) {
-    final nameController = TextEditingController();
-    final dateController = TextEditingController();
-    final recallController = TextEditingController();
+  void _showAddDialog(BuildContext context, VaccineProvider provider, {dynamic existing}) {
+    final isEditing = existing != null;
+    final nameController = TextEditingController(text: isEditing ? existing.name : '');
+    final dateController = TextEditingController(text: isEditing ? existing.date : '');
+    final recallController = TextEditingController(text: isEditing ? existing.recallDate : '');
 
     Future<void> pickDate(TextEditingController controller) async {
       final date = await showDatePicker(
@@ -79,7 +89,7 @@ class VaccinesScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Add Vaccine'),
+        title: Text(isEditing ? 'Edit Vaccine' : 'Add Vaccine'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -124,17 +134,24 @@ class VaccinesScreen extends StatelessWidget {
           FilledButton(
             onPressed: () {
               if (nameController.text.trim().isEmpty || dateController.text.trim().isEmpty) return;
-              provider.addVaccine(
-                name: nameController.text.trim(),
-                date: dateController.text.trim(),
-                recallDate: recallController.text.trim(),
-              );
+              if (isEditing) {
+                existing.name = nameController.text.trim();
+                existing.date = dateController.text.trim();
+                existing.recallDate = recallController.text.trim();
+                provider.updateVaccine(existing);
+              } else {
+                provider.addVaccine(
+                  name: nameController.text.trim(),
+                  date: dateController.text.trim(),
+                  recallDate: recallController.text.trim(),
+                );
+              }
               Navigator.pop(ctx);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Vaccine added')),
+                SnackBar(content: Text(isEditing ? 'Vaccine updated' : 'Vaccine added')),
               );
             },
-            child: const Text('Add'),
+            child: Text(isEditing ? 'Save' : 'Add'),
           ),
         ],
       ),
