@@ -41,3 +41,30 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# macOS Finder metadata in any folder
+**/.DS_Store
+
+# Test coverage output
+/coverage/
+
+# Native build intermediates and Gradle caches
+/android/.gradle/
+/android/app/.cxx/
+/android/local.properties
+
+# Signing secrets: never commit keystores or their passwords
+/android/key.properties
+*.jks
+*.keystore
+
+# iOS build products and CocoaPods
+/ios/Pods/
+/ios/.symlinks/
+/ios/Flutter/ephemeral/
+/ios/Flutter/flutter_export_environment.sh
+
+# Built packages
+*.apk
+*.aab
+*.ipa
