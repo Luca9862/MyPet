@@ -2,9 +2,8 @@ name: Release APK
 
 on:
   push:
-    tags:
-      - "v*"
-  workflow_dispatch:
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -30,16 +29,15 @@ jobs:
 
       - run: flutter pub get
 
-      - name: Compute version from tag
+      # The human-facing version comes from pubspec.yaml; the run number keeps
+      # versionCode and the release tag unique on every push to main.
+      - name: Compute version from pubspec
         id: version
         run: |
-          if [[ "$GITHUB_REF_NAME" == v* ]]; then
-            NAME="${GITHUB_REF_NAME#v}"
-          else
-            NAME="0.0.0-dev"
-          fi
+          NAME=$(grep -m1 '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*//; s/\+.*//')
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "number=$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "tag=v$NAME-build.$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
 
       - name: Build release APK
         run: >
@@ -55,9 +53,11 @@ jobs:
           name: mypet-apk
           path: mypet-*.apk
 
-      - name: Attach APK to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Create GitHub Release with APK
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: MyPet ${{ steps.version.outputs.tag }}
           files: mypet-*.apk
           generate_release_notes: true
